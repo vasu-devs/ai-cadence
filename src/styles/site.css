@@ -263,6 +263,7 @@ a {
 
 .strip canvas {
   display: block;
+  cursor: crosshair;
   width: 100%;
   height: var(--strip-h, clamp(120px, 22vh, 220px));
   touch-action: pan-y;
@@ -509,6 +510,8 @@ a {
 
 .chart svg {
   display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
   width: 100%;
   overflow: visible;
 }

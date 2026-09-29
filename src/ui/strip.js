@@ -4,6 +4,7 @@
 import { lowerBound, fromDay } from '../lib/stats.js';
 import { formatDate, h, reducedMotion } from '../lib/dom.js';
 import { timeTicks } from './axis.js';
+import { touchInspection } from './touch-tooltip.js';
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t) => 1 - (1 - t) ** 3;
@@ -233,7 +234,7 @@ export class Strip {
       return Math.max(0, Math.min(r.width, e.clientX - r.left));
     };
 
-    canvas.addEventListener('pointermove', (e) => {
+    const onMove = (e) => {
       const x = localX(e);
       this.cursor.style.transform = `translateX(${x}px)`;
       root.classList.add('is-hovering');
@@ -268,9 +269,14 @@ export class Strip {
           hits.length > shown.length ? h('div', { class: 'tt-more', text: `${hits.length - shown.length} more here` }) : null,
         );
       });
+    };
+    canvas.addEventListener('pointermove', onMove);
+    const touch = touchInspection(canvas, onMove, () => {
+      root.classList.remove('is-hovering');
+      tooltip.hide();
     });
-
     canvas.addEventListener('pointerleave', () => {
+      if (touch.isPinned()) return;
       root.classList.remove('is-hovering');
       tooltip.hide();
     });

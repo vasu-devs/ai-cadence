@@ -3,6 +3,7 @@
 
 import { s, h, monthName } from '../lib/dom.js';
 import { formatInterval, formatCount } from '../lib/stats.js';
+import { touchInspection } from './touch-tooltip.js';
 
 const GAP_TICKS = [
   [365 * 5, '5 years'],
@@ -127,7 +128,12 @@ export function gapChart(figure, rows, { tooltip, recentYear }) {
     );
   };
   svg.addEventListener('pointermove', onMove);
+  const touch = touchInspection(svg, onMove, () => {
+    figure.classList.remove('is-hovering');
+    tooltip.hide();
+  });
   svg.addEventListener('pointerleave', () => {
+    if (touch.isPinned()) return;
     figure.classList.remove('is-hovering');
     tooltip.hide();
   });
@@ -221,7 +227,7 @@ export function monthlyChart(figure, rows, { tooltip, recentKeys }) {
   };
 
   let hot = -1;
-  svg.addEventListener('pointermove', (e) => {
+  const onMove = (e) => {
     if (!state) return;
     const r = svg.getBoundingClientRect();
     const i = Math.max(0, Math.min(rows.length - 1, Math.floor((e.clientX - r.left - state.m.left) / state.band)));
@@ -237,8 +243,15 @@ export function monthlyChart(figure, rows, { tooltip, recentKeys }) {
         h('div', { class: 'tt-sub', text: `${monthName(row.month, true)} ${row.year}` }),
       ),
     );
+  };
+  svg.addEventListener('pointermove', onMove);
+  const touch = touchInspection(svg, onMove, () => {
+    state?.bars[hot]?.classList.remove('is-hot');
+    hot = -1;
+    tooltip.hide();
   });
   svg.addEventListener('pointerleave', () => {
+    if (touch.isPinned()) return;
     state?.bars[hot]?.classList.remove('is-hot');
     hot = -1;
     tooltip.hide();
