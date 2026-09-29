@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cadence: AI model releases, 1943–2026</title>
+    <meta name="description" content="Explore a sourced, curated timeline of notable AI model releases from 1943 through September 2026, across fields and regions." />
+    <link rel="canonical" href="https://ai-cadence-eight.vercel.app/" />
+    <meta property="og:url" content="https://ai-cadence-eight.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cadence: AI model releases, 1943–2026" />
+    <meta property="og:description" content="A sourced timeline of 2,872 selected AI model releases. The first 100 entries span 68 years; the latest 100 span 43 days." />
+    <meta property="og:image" content="https://ai-cadence-eight.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cadence: AI model releases, 1943–2026" />
+    <meta name="twitter:description" content="The gap between AI model releases went from years to hours." />
+    <meta name="twitter:image" content="https://ai-cadence-eight.vercel.app/og.png" />
+    <meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead wrap">
+      <a class="wordmark" href="#top" aria-label="Cadence, back to top">
+        <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Cadence
+      </a>
+      <nav aria-label="Sections">
+        <a href="#pace">Pace</a>
+        <a href="#quarter">Last 3 months</a>
+        <a href="#index">Model index</a>
+        <a href="#method">Method</a>
+        <button class="theme-toggle" type="button" data-theme-toggle>Dark</button>
+      </nav>
+    </header>
+
+    <noscript>
+      <p class="wrap" style="padding-block: 24px">This page draws its timeline with JavaScript. The full list is available as <a href="/models.json">models.json</a>.</p>
+    </noscript>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <h1 class="hero-title" id="hero-title">
+          <span class="then" data-bind="hero-then">&nbsp;</span>
+          <span class="now" data-bind="hero-now">&nbsp;</span>
+        </h1>
+        <p class="hero-sub" data-bind="hero-sub">&nbsp;</p>
+        <div class="hero-actions">
+          <a class="cta" href="#index" data-bind="hero-cta">Browse the catalog</a>
+          <a class="text-link" href="#pace">See the pace</a>
+        </div>
+        <figure class="hero-strip">
+          <div class="strip" data-strip="hero">
+            <canvas role="img" aria-label="Timeline of selected AI model releases since 1943. Entries are sparse for decades and dense after 2022."></canvas>
+            <div class="strip-cursor"></div>
+          </div>
+          <div class="axis" data-axis="hero" aria-hidden="true"></div>
+          <figcaption class="legend">
+            <span class="legend-key">One line per release</span>
+            <span class="legend-key is-recent">Released July to September 2026</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="story" data-story aria-label="Zooming in on the timeline">
+        <div class="story-pin wrap">
+          <div class="story-copy">
+            <div class="story-progress" aria-hidden="true"><i>Since 1943</i><i>Since 2012</i><i>Since 2022</i><i>Since July</i></div>
+            <div class="story-swap" data-story-copy>
+              <h2 class="story-title" data-bind="story-title">&nbsp;</h2>
+              <p class="story-body" data-bind="story-body">&nbsp;</p>
+            </div>
+            <p class="story-figure story-swap" data-story-figure>
+              <span class="figure-value" data-bind="story-count">&nbsp;</span>
+              <span class="figure-label" data-bind="story-rate">&nbsp;</span>
+            </p>
+          </div>
+          <div class="strip" data-strip="story">
+            <canvas role="img" aria-label="The same timeline, zooming into shorter and shorter windows."></canvas>
+            <div class="strip-cursor"></div>
+          </div>
+          <div class="axis" data-axis="story" aria-hidden="true"></div>
+        </div>
+        <div class="story-steps" aria-hidden="true"><div data-step="0"></div><div data-step="1"></div><div data-step="2"></div><div data-step="3"></div></div>
+      </section>
+
+      <section class="section wrap" id="pace" aria-labelledby="pace-title">
+        <h2 class="section-title" id="pace-title" data-bind="pace-title">&nbsp;</h2>
+        <p class="section-lede" data-bind="pace-lede">&nbsp;</p>
+        <figure class="chart" data-chart="gap" aria-label="Average time between releases, by year, on a log scale.">
+          <svg role="img"></svg>
+        </figure>
+        <p class="chart-note">Average time between releases in each year: days in the year divided by releases that year. Log scale. 2026 runs to 30 September.</p>
+
+        <div class="pace-grid">
+          <figure class="chart" data-chart="monthly" style="margin-top: 0" aria-label="Releases per month since January 2018.">
+            <svg role="img"></svg>
+          </figure>
+          <p class="pace-figure">
+            <span class="figure-value" data-bind="month-value">&nbsp;</span>
+            <span class="figure-label" data-bind="month-label">&nbsp;</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="section wrap" id="quarter" aria-labelledby="quarter-title">
+        <h2 class="section-title" id="quarter-title">The last three months, one day at a time.</h2>
+        <div class="calendar-layout">
+          <div>
+            <div class="calendar" data-calendar role="grid" aria-label="Releases per day, July 1 to September 30, 2026"></div>
+            <div class="cal-legend" aria-hidden="true">
+              <span>Releases per day</span>
+              <i class="cal-cell" data-level="0"></i><span>0</span>
+              <i class="cal-cell" data-level="1"></i><span>1</span>
+              <i class="cal-cell" data-level="2"></i><span>2</span>
+              <i class="cal-cell" data-level="3"></i><span>3 to 4</span>
+              <i class="cal-cell" data-level="4"></i><span>5 or more</span>
+            </div>
+          </div>
+          <dl class="cal-facts" data-bind="cal-facts"></dl>
+        </div>
+      </section>
+
+      <section class="section wrap" id="regions" aria-labelledby="regions-title">
+        <h2 class="section-title" id="regions-title" data-bind="regions-title">&nbsp;</h2>
+        <p class="section-lede" data-bind="regions-lede">&nbsp;</p>
+        <div class="regions" data-regions></div>
+      </section>
+
+      <section class="section wrap" id="index" aria-labelledby="index-title">
+        <div class="index-head">
+          <h2 class="section-title" id="index-title" data-bind="index-title">Every model.</h2>
+          <a class="text-link" href="/models.json" download>Download the data (JSON)</a>
+        </div>
+
+        <form class="controls" data-controls onsubmit="return false">
+          <div class="control">
+            <label for="q">Search models, labs or notes</label>
+            <input class="search" id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="GPT, Qwen, Veo, open weights..." />
+          </div>
+          <label class="check"><input type="checkbox" name="open" /> Open weights only</label>
+          <div class="control-row">
+            <div class="control">
+              <span class="control-label" id="range-label">When</span>
+              <div class="seg" role="group" aria-labelledby="range-label" data-seg="range"></div>
+            </div>
+            <div class="control">
+              <span class="control-label" id="region-label">Where</span>
+              <div class="seg" role="group" aria-labelledby="region-label" data-seg="region"></div>
+            </div>
+            <div class="control">
+              <span class="control-label" id="group-label">What</span>
+              <div class="seg" role="group" aria-labelledby="group-label" data-seg="group"></div>
+            </div>
+          </div>
+        </form>
+
+        <div class="results-bar" aria-live="polite">
+          <span data-bind="results">&nbsp;</span>
+          <button class="link-button" type="button" data-reset hidden>Clear filters</button>
+        </div>
+        <div class="strip index-strip" data-strip="index">
+          <canvas role="img" aria-label="Timeline of the models matching your filters. Drag across it to pick a date range."></canvas>
+          <div class="strip-cursor"></div>
+          <div class="strip-brush"></div>
+        </div>
+        <div class="axis" data-axis="index" aria-hidden="true"></div>
+        <p class="index-hint">Drag across the timeline to pick your own range.</p>
+
+        <div class="index-list" data-list></div>
+      </section>
+
+      <section class="section wrap" id="method" aria-labelledby="method-title">
+        <div class="method">
+          <h2 class="section-title" id="method-title">How this list was made.</h2>
+          <div class="method-body" data-bind="method"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <span data-bind="footer-asof">&nbsp;</span>
+      <span>Compiled by Vasudev Siddh.</span>
+    </footer>
+
+    <div class="tooltip" role="status" aria-live="off" data-tooltip></div>
+  </body>
+</html>

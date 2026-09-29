@@ -1,0 +1,77 @@
+/*
+  Design tokens. Committed so the look survives across sessions.
+
+  Palette  porcelain ground, graphite ink, one ultramarine accent.
+           The accent means exactly one thing everywhere: "released in the last three months".
+  Type     Archivo variable. Width axis is the voice: 125% for display, 100% for text.
+  Shape    Controls are pills. Tooltips are 8px. Data marks are 2 to 4px. Everything else is square.
+*/
+
+:root {
+  color-scheme: light;
+
+  --ground: #f1f2ee;
+  --raised: #fbfbf9;
+  --ink: #17191b;
+  --ink-2: #53575b;
+  --ink-3: #65696d;
+  --hair: #d8dad5;
+  --hair-strong: #c3c6c0;
+  --accent: #2336d6;
+  --accent-wash: color-mix(in oklab, var(--accent) 9%, var(--ground));
+  --tick-alpha: 0.5;
+  --shadow: 0 1px 0 rgb(23 25 27 / 0.04), 0 12px 32px -12px rgb(23 25 27 / 0.22);
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-display: clamp(2.1rem, 0.35rem + 4.3vw, 4.15rem);
+  --t-h2: clamp(1.8rem, 1.05rem + 2.4vw, 3.25rem);
+  --t-figure: clamp(3.4rem, 1.6rem + 6vw, 7.5rem);
+  --t-h3: 1.3125rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.75rem;
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --measure: 62ch;
+  --page: 1320px;
+  --section-gap: clamp(96px, 11vw, 168px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* z-index scale: content 0, story pin 1, header 10, tooltip 20 */
+  --z-pin: 1;
+  --z-header: 10;
+  --z-tooltip: 20;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --ground: #101113;
+    --raised: #1a1c1f;
+    --ink: #ecede9;
+    --ink-2: #a8acaf;
+    --ink-3: #8d9195;
+    --hair: #2a2d31;
+    --hair-strong: #3a3e43;
+    --accent: #7b8cff;
+    --tick-alpha: 0.46;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #101113;
+  --raised: #1a1c1f;
+  --ink: #ecede9;
+  --ink-2: #a8acaf;
+  --ink-3: #8d9195;
+  --hair: #2a2d31;
+  --hair-strong: #3a3e43;
+  --accent: #7b8cff;
+  --tick-alpha: 0.46;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+}
