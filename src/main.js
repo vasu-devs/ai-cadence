@@ -24,6 +24,8 @@ import { initStory } from './ui/story.js';
 import { gapChart, monthlyChart } from './ui/charts.js';
 import { renderCalendar } from './ui/calendar.js';
 import { IndexView } from './ui/index-view.js';
+import { frontierChart } from './ui/frontier-chart.js';
+import { FRONTIER_LANES, FRONTIER_FROM, frontierEvents, frontierByYear } from './lib/frontier.js';
 
 const models = prepare(raw);
 const endDay = toDay(AS_OF);
@@ -105,6 +107,60 @@ initStory(
     };
   }),
 );
+
+/* ---------------- frontier: SOTA flagships only ---------------- */
+
+{
+  const { events, missing } = frontierEvents(models);
+  if (missing.length) console.error('E_FRONTIER_MISSING', missing);
+  const years = frontierByYear(events, Number(FRONTIER_FROM.slice(0, 4)), AS_OF);
+  const early = years.find((y) => y.year === 2020) || years[0];
+  const now = years[years.length - 1];
+  const recentLaunches = events.filter((e) => e.day >= recentFromDay);
+  bindText('frontier-title', `Frontier models: ${early.count === 1 ? 'one a year' : `one every ${formatInterval(early.interval)}`} in ${early.year}. One every ${formatInterval(now.interval)} in ${now.year}.`);
+  bindText(
+    'frontier-lede',
+    `Only the flagships this time, the models that competed for best in the world. ${formatCount(events.length)} launches from nine labs since 2018, and ${formatCount(now.count)} of them landed in ${now.year} alone.`,
+  );
+  charts.push(
+    frontierChart(document.querySelector('[data-chart="frontier"]'), FRONTIER_LANES, events, {
+      tooltip,
+      fromIso: FRONTIER_FROM,
+      endDay,
+      recentFromDay,
+    }),
+  );
+
+  const yearsHost = document.querySelector('[data-frontier-years]');
+  yearsHost.style.setProperty('--years', years.length);
+  yearsHost.replaceChildren(
+    ...years.map((y) =>
+      h(
+        'div',
+        { class: `frontier-year${y.year === now.year ? ' is-current' : ''}` },
+        h('b', { text: y.year === now.year ? `${y.year} so far` : String(y.year) }),
+        h('strong', { text: formatCount(y.count) }),
+        h('span', { text: y.count ? `one every ${formatInterval(y.interval)}` : 'none' }),
+      ),
+    ),
+  );
+
+  bindText(
+    'frontier-recent-title',
+    `${formatCount(recentLaunches.length)} frontier launches since July 1. One every ${formatInterval(meanInterval(recentLaunches.length, recentDays))}.`,
+  );
+  document.querySelector('[data-frontier-list]').replaceChildren(
+    ...[...recentLaunches].reverse().map((e) => {
+      const [, mo, d] = e.date.split('-').map(Number);
+      return h(
+        'li',
+        {},
+        h('time', { datetime: e.date, text: `${monthName(mo)} ${d}` }),
+        h('div', {}, e.source ? h('a', { href: e.source, target: '_blank', rel: 'noopener noreferrer' }, h('b', { text: e.name })) : h('b', { text: e.name }), h('span', { text: e.org })),
+      );
+    }),
+  );
+}
 
 /* ---------------- pace: yearly gap + monthly ---------------- */
 

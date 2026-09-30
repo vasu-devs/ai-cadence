@@ -1307,6 +1307,136 @@ a.row-name:hover {
   }
 }
 
+/* ---------- frontier ---------- */
+
+.frontier-chart .lane {
+  stroke: var(--hair);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.frontier-chart .recent-wash {
+  fill: var(--accent-wash);
+}
+
+.frontier-chart .dot {
+  stroke-width: 2;
+}
+
+.frontier-chart .hover-dot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.chart text.label-end {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 560;
+}
+
+.frontier-years {
+  display: grid;
+  grid-template-columns: repeat(var(--years, 9), minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--hair);
+}
+
+.frontier-year {
+  padding: 18px 12px 0 0;
+}
+
+.frontier-year + .frontier-year {
+  padding-left: 12px;
+  border-left: 1px solid var(--hair);
+}
+
+.frontier-year b {
+  display: block;
+  font-size: var(--t-small);
+  font-weight: 560;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.frontier-year strong {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem);
+  font-stretch: 125%;
+  font-weight: 340;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.frontier-year span {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.frontier-year.is-current strong {
+  color: var(--accent);
+}
+
+.frontier-recent {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.frontier-recent-title {
+  font-size: var(--t-h3);
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.frontier-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  columns: 3 260px;
+  column-gap: clamp(24px, 4vw, 56px);
+}
+
+.frontier-list li {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.frontier-list time {
+  color: var(--accent);
+  font-size: var(--t-small);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+
+.frontier-list b {
+  font-weight: 600;
+}
+
+.frontier-list span {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .frontier-years {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .frontier-year:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
 /* ---------- social card render mode (?og), used only by scripts/og.py ---------- */
 
 .is-og body {
@@ -1341,4 +1471,14 @@ a.row-name:hover {
 
 .is-og .hero-strip .strip {
   --strip-h: 250px;
+}
+
+.frontier-list a {
+  text-decoration: none;
+}
+
+.frontier-list a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }

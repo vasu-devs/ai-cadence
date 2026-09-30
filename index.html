@@ -30,6 +30,7 @@
         Cadence
       </a>
       <nav aria-label="Sections">
+        <a href="#frontier">Frontier</a>
         <a href="#pace">Pace</a>
         <a href="#quarter">Last 3 months</a>
         <a href="#index">Model index</a>
@@ -86,6 +87,20 @@
           <div class="axis" data-axis="story" aria-hidden="true"></div>
         </div>
         <div class="story-steps" aria-hidden="true"><div data-step="0"></div><div data-step="1"></div><div data-step="2"></div><div data-step="3"></div></div>
+      </section>
+
+      <section class="section wrap" id="frontier" aria-labelledby="frontier-title">
+        <h2 class="section-title" id="frontier-title" data-bind="frontier-title">&nbsp;</h2>
+        <p class="section-lede" data-bind="frontier-lede">&nbsp;</p>
+        <figure class="chart frontier-chart" data-chart="frontier" aria-label="Flagship launches from nine frontier labs since 2018, one lane per lab.">
+          <svg role="img"></svg>
+        </figure>
+        <div class="frontier-years" data-frontier-years></div>
+        <p class="chart-note">Frontier means one entry per flagship launch from a lab competing for state of the art: OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Alibaba, Moonshot and Zhipu. Smaller variants, previews of the same model and same-day siblings are left out.</p>
+        <div class="frontier-recent">
+          <h3 class="frontier-recent-title" data-bind="frontier-recent-title">&nbsp;</h3>
+          <ol class="frontier-list" data-frontier-list></ol>
+        </div>
       </section>
 
       <section class="section wrap" id="pace" aria-labelledby="pace-title">
