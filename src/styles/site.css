@@ -1482,3 +1482,19 @@ a.row-name:hover {
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+
+.og-domain {
+  display: none;
+}
+
+.is-og .og-domain {
+  display: inline;
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.is-og .legend {
+  width: 100%;
+}
