@@ -56,3 +56,7 @@ The curated input snapshot is `data/research-2026-09-30.json`. To reproduce the 
 ## Performance
 
 The timeline draws thousands of marks on a canvas, with window lookups by binary search (O(log n) plus the visible slice). The index filters in O(n) per keystroke (debounced), and year groups use `content-visibility: auto`.
+
+## Licence
+
+[MIT](LICENSE).
